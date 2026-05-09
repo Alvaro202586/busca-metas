@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Juego - Caja</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+
+    #game {
+      width: 400px;
+      height: 400px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .cell {
+      background: #222;
+      border: 1px solid #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player {
+      width: 40px;
+      height: 40px;
+      background: cyan;
+    }
+
+    .goal {
+      background: green;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Mini Juego: Llega al objetivo</h1>
+<p>Usa las flechas del teclado</p>
+
+<div id="game"></div>
+
+<script>
+  const game = document.getElementById("game");
+  const size = 4;
+
+  let playerPos = { x: 0, y: 0 };
+  let goalPos = { x: 3, y: 3 };
+
+  function draw() {
+    game.innerHTML = "";
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+
+        if (x === goalPos.x && y === goalPos.y) {
+          cell.classList.add("goal");
+        }
+
+        if (x === playerPos.x && y === playerPos.y) {
+          const player = document.createElement("div");
+          player.classList.add("player");
+          cell.appendChild(player);
+        }
+
+        game.appendChild(cell);
+      }
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    switch (e.key) {
+      case "ArrowUp":
+        if (playerPos.y > 0) playerPos.y--;
+        break;
+      case "ArrowDown":
+        if (playerPos.y < size - 1) playerPos.y++;
+        break;
+      case "ArrowLeft":
+        if (playerPos.x > 0) playerPos.x--;
+        break;
+      case "ArrowRight":
+        if (playerPos.x < size - 1) playerPos.x++;
+        break;
+    }
+
+    checkWin();
+    draw();
+  });
+
+  function checkWin() {
+    if (playerPos.x === goalPos.x && playerPos.y === goalPos.y) {
+      setTimeout(() => {
+        alert("¡Ganaste!");
+        playerPos = { x: 0, y: 0 };
+        goalPos = {
+          x: Math.floor(Math.random() * size),
+          y: Math.floor(Math.random() * size)
+        };
+        draw();
+      }, 100);
+    }
+  }
+
+  draw();
+</script>
+
+</body>
+</html>
